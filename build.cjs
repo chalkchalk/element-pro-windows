@@ -18,8 +18,6 @@ es.buildSync({entryPoints:['pro.js','node_modules/katex/dist/katex.min.css'],bun
 add('pro.js',fs.readFileSync('dist/pro.js'))
 add('pro.css',fs.readFileSync('dist/node_modules/katex/dist/katex.min.css')+' .mx_EventTile_body .katex-display{overflow-x:auto;padding:4px 0}')
 patch('index.html','<title>Element</title>','<title>Element Pro</title><link rel="stylesheet" href="pro.css"><script src="pro.js"></script>')
-if(process.argv.includes('--ubuntu')) patch('bundles/7fef2be0ae8530458db3/6312.js','let c,d=s.safeBody;return s.bodyHasEmoji','let c,d=s.safeBody;d=window.proMath(d,s.strippedBody);if(d!==s.safeBody)s.safeBody=d;return s.bodyHasEmoji')
-else
 patch('bundles/32abfc3b1829f05b0efc/4806.js','let c,d=i.safeBody;return i.bodyHasEmoji','let c,d=i.safeBody;d=window.proMath(d,i.strippedBody);if(d!==i.safeBody)i.safeBody=d;return i.bodyHasEmoji')
 let config=JSON.parse(as.extractFile('webapp.asar','config.json'))
 config.brand='Element Pro';config.update_base_url=null;config.show_labs_settings=true;config.features={...config.features,feature_latex_maths:true}
