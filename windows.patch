@@ -1,0 +1,178 @@
+diff --git a/build.cjs b/build.cjs
+index 332769e..da3d87c 100644
+--- a/build.cjs
++++ b/build.cjs
+@@ -24,15 +24,15 @@ function windowsPatch(name,text) {
+     replace('C.getOrCreateRoot().render(n)}}}', 'C.getOrCreateRoot().render(window.roomWindows.modal(e,n))}}}')
+-    replace('onClick:e.onOpenRoom,onFocus:e=>','onClick:ev=>window.roomWindows.click(ev,p.id,e.onOpenRoom),onFocus:e=>')
+-    replace('t.canCopyRoomLink&&(0,Tc.jsx)(g.D,{Icon:PA,',
+-      'window.roomDesktop&&!t.notification?.invited&&(0,Tc.jsx)(g.D,{Icon:PA,label:window.roomWindows.label(),onSelect:()=>window.roomWindows.open(t.id),onClick:e=>e.stopPropagation(),hideChevron:!0}),t.canCopyRoomLink&&(0,Tc.jsx)(g.D,{Icon:PA,')
++    replace('onClick:e.onOpenRoom,onFocus:e=>','onClick:ev=>window.roomWindows.click(ev,m.id,e.onOpenRoom),onFocus:e=>')
++    replace('t.canCopyRoomLink&&(0,i.jsx)(d.D,{Icon:gg,',
++      'window.roomDesktop&&!t.notification?.invited&&(0,i.jsx)(d.D,{Icon:gg,label:window.roomWindows.label(),onSelect:()=>window.roomWindows.open(t.id),onClick:e=>e.stopPropagation(),hideChevron:!0}),t.canCopyRoomLink&&(0,i.jsx)(d.D,{Icon:gg,')
+   }
+   if(name==='element-web-app.js'){
+-    replace('function WR(e){const t=', 'function WR(e){if(e==="pro-persona")return "房间人设";const t=')
+-    replace('o.push(new vi.oz(lt.v.Help,','o.push(new vi.oz("pro-persona","房间人设",s.createElement(ov.A,null),s.createElement(window.proPersona.Settings,{react:s}),"ProPersona")),o.push(new vi.oz(lt.v.Help,')
+-    replace('sender:{member:(0,br.VL)(this.props.useEventSenderSnapshot?', 'sender:{member:(0,br.VL)(window.proPersona.member(this.props.useEventSenderSnapshot?')
++    replace('function QA(e){const t=', 'function QA(e){if(e==="pro-persona")return "房间人设";const t=')
++    replace('o.push(new Ue.oz(Wi.v.Help,','o.push(new Ue.oz("pro-persona","房间人设",s.createElement(vd.A,null),s.createElement(window.proPersona.Settings,{react:s}),"ProPersona")),o.push(new Ue.oz(Wi.v.Help,')
++    replace('sender:{member:(0,ii.VL)(this.props.useEventSenderSnapshot?', 'sender:{member:(0,ii.VL)(window.proPersona.member(this.props.useEventSenderSnapshot?')
+     replace('})),hideSender:this.props.hideSender','}))),hideSender:this.props.hideSender')
+     replace('getSenderSnapshot(){var e;const t=this.props.mxEvent.sender,','getSenderSnapshot(){var e;const t=window.proPersona.member(this.props.mxEvent.sender),')
+-    replace('Yo.A,{member:e,size:n,viewUserOnClick:t.viewUserOnClick','Yo.A,{member:window.proPersona.member(e),size:n,viewUserOnClick:t.viewUserOnClick')
++    replace('Y.A,{member:e,size:i,viewUserOnClick:t.viewUserOnClick','Y.A,{member:window.proPersona.member(e),size:i,viewUserOnClick:t.viewUserOnClick')
+     // Store pop-out drafts separately even if the same room is selected in the main pane.
+-    for (const prefix of ['tf','Cf']) {
++    for (const prefix of ['fh','Hh']) {
+       const anchor='get editorStateKey(){var e;let t='+prefix+'+this.props.room.roomId;'
+@@ -40,5 +40,5 @@ function windowsPatch(name,text) {
+     }
+-    replace('s.createElement(bb,null),s.createElement(zu,null),r)}}','s.createElement(bb,null),s.createElement(zu,null),r,window.roomWindows.host(s,qS,this._matrixClient))}}')
++    replace('s.createElement(tf,null),s.createElement(ja,null),r)}}','s.createElement(tf,null),s.createElement(ja,null),r,window.roomWindows.host(s,b_,this._matrixClient))}}')
+     replace('if(this.context.client)switch(e.action){case"message_sent":',
+-      'if(["post_sticker_message","picture_snapshot","reply_to_event",G.r.EditEvent,G.r.ComposerInsert,G.r.FocusAComposer,"scroll_to_bottom",G.r.FocusMessageSearch].includes(e.action)&&!window.roomWindows.accepts(this.props.roomId))return;if(this.context.client)switch(e.action){case"message_sent":')
++      'if(["post_sticker_message","picture_snapshot","reply_to_event",K.r.EditEvent,K.r.ComposerInsert,K.r.FocusAComposer,"scroll_to_bottom",K.r.FocusMessageSearch].includes(e.action)&&!window.roomWindows.accepts(this.props.roomId))return;if(this.context.client)switch(e.action){case"message_sent":')
+     replace('if(!this.props.disabled)switch(e.action){case"reply_to_event":','if(!this.props.disabled&&window.roomWindows.accepts(this.context.roomViewStore?.lockedToRoomId))switch(e.action){case"reply_to_event":')
+@@ -46,15 +46,14 @@ function windowsPatch(name,text) {
+   }
+-  if(name==='6312.js'){
+-    replace('C=(0,u.s)({userId:null==A?void 0:A.userId,member:A,forceHistorical:_}),k=',
+-      'current=(0,u.s)({userId:null==A?void 0:A.userId,member:A,forceHistorical:_}),C=A&&window.proPersona.isView(A)?A:current,k=')
+-    replace('O=(0,Ce.IW)(d),N=', 'O=(0,Ce.IW)(d).map(m=>window.proPersona.member(m,c)),N=')
+-    replace('B=g.createElement("span",null,M):O.length','B=g.createElement("span",null,O.find(m=>m.userId===M&&window.proPersona.isView(m))?.name||M):O.length')
+-    replace('let r=null;e.sender&&!c.A.getValue("lowBandwidth")&&(r=oe._V(e.sender,',
+-      'const persona=window.proPersona.member(e.sender,t);if(persona!==e.sender&&e.getType()!=="m.room.member")o=persona.name;let r=null;e.sender&&!c.A.getValue("lowBandwidth")&&(r=oe._V(persona,')
++  if(name==='4806.js'){
++    replace('C=(0,u.s)({userId:null==w?void 0:w.userId,member:w,forceHistorical:_}),I=',
++      'current=(0,u.s)({userId:null==w?void 0:w.userId,member:w,forceHistorical:_}),C=w&&window.proPersona.isView(w)?w:current,I=')
++    replace('M=(0,Ce.IW)(d),U=', 'M=(0,Ce.IW)(d).map(m=>window.proPersona.member(m,c)),U=')
++    replace('F=g.createElement("span",null,T):M.length','F=g.createElement("span",null,M.find(m=>m.userId===T&&window.proPersona.isView(m))?.name||T):M.length')
++    replace('let s=null;e.sender&&!c.A.getValue("lowBandwidth")&&(s=oe._V(e.sender,',
++      'const persona=window.proPersona.member(e.sender,t);if(persona!==e.sender&&e.getType()!=="m.room.member")o=persona.name;let s=null;e.sender&&!c.A.getValue("lowBandwidth")&&(s=oe._V(persona,')
+     replace('onDispatch(e){if(!this.lockedToRoomId||','onDispatch(e){if(this.lockedToRoomId&&([S.r.ViewHomePage,"view_welcome_page"].includes(e.action)||e.action===S.r.ViewRoom&&!e.room_id))return;if(!this.lockedToRoomId||')
+-    replace('case"reply_to_event":if(k.Ae.Thread!==e.context)','case"reply_to_event":if(window.roomWindows.accepts(this.lockedToRoomId)&&k.Ae.Thread!==e.context)')
+-    replace('this.initialFocus=document.activeElement}componentDidMount(){f.Ay.on(f.XM.Opened', 'this.initialFocus=window.roomWindows.doc().activeElement}componentDidMount(){f.Ay.on(f.XM.Opened')
+-    replace('let e=document.getElementById(I);return e||(e=document.createElement("div"),e.id=I,document.body.appendChild(e)),e',
+-      'const doc=window.roomWindows.doc();let e=doc.getElementById(I);return e||(e=doc.createElement("div"),e.id=I,doc.body.appendChild(e)),e')
+-    replace('removeRoomViewStore(e){this.stores.delete(e)','removeRoomViewStore(e){const store=this.stores.get(e);if(store)store.dis.unregister(store.dispatchToken);this.stores.delete(e)')
++    replace('case"reply_to_event":if(I.Ae.Thread!==e.context)','case"reply_to_event":if(window.roomWindows.accepts(this.lockedToRoomId)&&I.Ae.Thread!==e.context)')
++    replace('this.initialFocus=document.activeElement}componentDidMount(){v.Ay.on(v.XM.Opened', 'this.initialFocus=window.roomWindows.doc().activeElement}componentDidMount(){v.Ay.on(v.XM.Opened')
++    replace('let e=document.getElementById(k);return e||(e=document.createElement("div"),e.id=k,document.body.appendChild(e)),e',
++      'const doc=window.roomWindows.doc();let e=doc.getElementById(k);return e||(e=doc.createElement("div"),e.id=k,doc.body.appendChild(e)),e')
+     text=text.replaceAll('document.getSelection()', 'window.roomWindows.doc().getSelection()')
+@@ -67,3 +66,3 @@ function windowsPatch(name,text) {
+ for(const name of ['init.js','element-web-app.js']) {
+-  const file='bundles/7fef2be0ae8530458db3/'+name
++  const file='bundles/32abfc3b1829f05b0efc/'+name
+   add(file,windowsPatch(name,as.extractFile('webapp.asar',file).toString()))
+@@ -75,5 +74,5 @@ add('pro.css',fs.readFileSync('dist/node_modules/katex/dist/katex.min.css')+' .m
+ patch('index.html','<title>Element</title>','<title>Element Pro</title><link rel="stylesheet" href="pro.css"><script src="pro.js"></script>')
+-patch('bundles/7fef2be0ae8530458db3/6312.js','let c,d=s.safeBody;return s.bodyHasEmoji','let c,d=s.safeBody;d=window.proMath(d,s.strippedBody);if(d!==s.safeBody)s.safeBody=d;return s.bodyHasEmoji')
++patch('bundles/32abfc3b1829f05b0efc/4806.js','let c,d=i.safeBody;return i.bodyHasEmoji','let c,d=i.safeBody;d=window.proMath(d,i.strippedBody);if(d!==i.safeBody)i.safeBody=d;return i.bodyHasEmoji')
+ // Keep call hooks pinned to the verified upstream archive.
+-const widget = 'widgets/element-call/assets/index-Bz16m3ir.js'
++const widget = 'widgets/element-call/assets/index-DOlN1N3W.js'
+ let call = as.extractFile('webapp.asar', widget).toString()
+@@ -83,11 +82,9 @@ function hook(marker, replacement) {
+ }
+-// Session membership in the pinned SDK publishes userId:deviceId. Use the
+-// same ID in the encrypted media notifications. Sticky events own a fresh ID.
+-hook('w={userId:d,deviceId:f,memberId:aRe()},T=a.localTransport',
+-  'w={userId:d,deviceId:f,memberId:x===rA.Matrix_2_0?aRe():d+":"+f},T=a.localTransport')
+-hook('let ce=vPe(oe,se),le;', 'let ce=vPe(oe,se),le;I.useEffect(()=>proMic.lobby(j,ce,m),[j,ce,m]);')
+-hook('observeMediaDevices(e,t,n){let r=this.connection.livekitRoom,',
+-  'observeMediaDevices(e,t,n){proMic.call(e,t,this.connection.livekitRoom);let r=this.connection.livekitRoom,')
+-hook('function eze(e){return e.getMembersWithMembership(ke.Join).concat(e.getMembersWithMembership(ke.Invite)).reduce(',
+-  'function eze(e){return e.getMembersWithMembership(ke.Join).concat(e.getMembersWithMembership(ke.Invite)).map(m=>window.proPersona.member(m,e)).reduce(')
++// 1.12.37 already publishes the legacy user:device identity and destroys room stores.
++// Expose only the current LiveKit track to the local meter, across track replacements.
++hook('p={source:o$e[n.source],kind:n.kind=', 'p={proTrack:()=>n.track?.mediaStreamTrack,source:o$e[n.source],kind:n.kind=')
++hook('F5(e,w,i.audioInput,`microphone`,d),','proMic.observe(e,i,w,a.audio.enabled$),F5(e,w,i.audioInput,`microphone`,d),')
++hook('F5(e,c,r.audioInput,`microphone`,o),','proMic.observe(e,r,c,n.audio.enabled$),F5(e,c,r.audioInput,`microphone`,o),')
++hook('function Z$e(e){return e.getMembersWithMembership(nE.Join).concat(e.getMembersWithMembership(nE.Invite)).reduce(',
++  'function Z$e(e){return e.getMembersWithMembership(nE.Join).concat(e.getMembersWithMembership(nE.Invite)).map(m=>window.proPersona.member(m,e)).reduce(')
+ add(widget, persona+fs.readFileSync('microphone.js','utf8')+';\n'+call)
+diff --git a/microphone.js b/microphone.js
+index 49adc4f..509c1ae 100644
+--- a/microphone.js
++++ b/microphone.js
+@@ -2,2 +2,3 @@
+ const proMic = (() => {
++  let observed
+   let devices, room, preview, enabled = false
+@@ -84,4 +85,4 @@ const proMic = (() => {
+     const publication = room?.localParticipant.getTrackPublication('microphone')
+-    const track = (room ? publication?.track : preview)?.mediaStreamTrack
+-    const muted = room ? publication?.isMuted : !enabled
++    const track = observed ? observed.track.value?.proTrack?.() : (room ? publication?.track : preview)?.mediaStreamTrack
++    const muted = observed ? !observed.on.value : room ? publication?.isMuted : !enabled
+     if (track !== current || muted) disconnect()
+@@ -121,3 +122,3 @@ const proMic = (() => {
+   function stop() {
+-    if (room || preview !== undefined) return
++    if (observed || room || preview !== undefined) return
+     clearInterval(timer)
+@@ -131,2 +132,10 @@ const proMic = (() => {
+   return {
++    observe(scope,input,track,on) {
++      const binding = {track,on}
++      observed = binding
++      start(input)
++      scope.onEnd(() => {
++        if (observed === binding) { observed = undefined; stop() }
++      })
++    },
+     lobby(input, tracks, on) {
+diff --git a/room-test.cjs b/room-test.cjs
+index d552f39..69df35f 100644
+--- a/room-test.cjs
++++ b/room-test.cjs
+@@ -6,8 +6,9 @@ fs.mkdirSync(folder)
+ const log=fs.openSync(folder+'/electron.log','w')
+-const proc=spawn('./stage/element-pro',['--profile-dir',folder,'--remote-debugging-port=0','--host-resolver-rules=MAP * ~NOTFOUND','--disable-gpu'],{stdio:['ignore',log,log]})
++const env={...process.env};delete env.ELECTRON_RUN_AS_NODE
++const proc=spawn(process.env.PRO_TEST_EXE || (process.platform==='win32'?'./stage/Element Pro.exe':'./stage/element-pro'),['--profile-dir',folder,'--remote-debugging-port=0','--host-resolver-rules=MAP * ~NOTFOUND','--disable-gpu'],{env,stdio:['ignore',log,log]})
+ const wait=t=>new Promise(r=>setTimeout(r,t))
+-const stop=setTimeout(()=>{proc.kill();process.exit(2)},24500)
++const stop=setTimeout(()=>{proc.kill();process.exit(2)},50000)
+ ;(async()=>{
+ let port
+-for(let j=0;j<70&&!port;j++){try{port=fs.readFileSync(folder+'/DevToolsActivePort','utf8').split('\n')[0]}catch{await wait(100)}}
++for(let j=0;j<150&&!port;j++){try{port=fs.readFileSync(folder+'/DevToolsActivePort','utf8').split('\n')[0]}catch{await wait(100)}}
+ if(!port)throw Error('No isolated target')
+@@ -15,3 +16,3 @@ await wait(400);const pages=async()=>await(await fetch('http://127.0.0.1:'+port+
+ let page
+-for(let j=0;j<78&&!page;j++){page=(await pages()).find(p=>p.url.startsWith('vector:'));await wait(100)}
++for(let j=0;j<145&&!page;j++){page=(await pages()).find(p=>p.url.startsWith('vector:'));await wait(100)}
+ if(!page)console.log((await pages()).map(p=>p.url.slice(0,60)))
+@@ -101,3 +102,3 @@ await wait(350)
+ console.log(await run(`[...document.querySelectorAll('[role=menuitem]')].map(i=>i.innerText)`))
+-console.log(await run(`(()=>{const el=Array.from(document.querySelectorAll('[role=menuitem]')).find(i=>i.innerText.includes('Open in new window'));el?.click();return Boolean(el)})()`))
++console.log(await run(`(()=>{const el=Array.from(document.querySelectorAll('[role=menuitem]')).find(i=>/Open in new window|在独立窗口打开/.test(i.innerText));el?.click();return Boolean(el)})()`))
+ await wait(680)
+diff --git a/room-windows.js b/room-windows.js
+index a4c995b..15ed2f4 100644
+--- a/room-windows.js
++++ b/room-windows.js
+@@ -138,3 +138,3 @@
+             if(!createPortal) self.webpackChunkelement_web.push([['element-pro-portals'],{},r=>{
+-                createPortal=r('../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/index.js').createPortal
++                createPortal=r(12930).createPortal
+             }])
+diff --git a/test.cjs b/test.cjs
+index 938701a..5e85529 100644
+--- a/test.cjs
++++ b/test.cjs
+@@ -122,2 +122,11 @@ checkCallCleanup().catch(error=>{console.error(error);process.exitCode=1})
+   assert.equal(panel.hidden,true)
++  const on={value:true}, live={value:{proTrack:()=>pub.track.mediaStreamTrack}}
++  meter.observe({onEnd(fn){ended=fn}}, {audioInput:input}, live,on)
++  tick()
++  assert.equal(connected,pub.track.mediaStreamTrack)
++  on.value=false
++  tick()
++  assert.equal(status(),"已静音")
++  ended()
++  assert.equal(panel.hidden,true)
+   win.close()

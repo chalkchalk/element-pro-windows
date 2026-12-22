@@ -19,3 +19,11 @@ Use Node.js 24 and npm. Copy app.asar and webapp.asar from the official 1.12.37 
 This local build is unsigned and disables official automatic updates. Rebase and rebuild for security releases. Never publish user profiles, credentials or chat samples.
 
 The customization is GPL-3.0-only. See LICENSE. Upstream [Element Desktop](https://github.com/element-hq/element-desktop) and [Element Web](https://github.com/element-hq/element-web) and third-party components retain their own licenses. No upstream app binaries are distributed here.
+
+## Shared desktop customizations
+
+The Linux repository is the source for shared features. This repository includes a buildable snapshot plus Windows-specific differences in windows.patch. Run node sync.cjs /path/to/element-pro-linux to verify the pinned source. For a reviewed update, run node sync.cjs /path/to/element-pro-linux REVISION --write on a clean branch. Resolve upstream anchor changes in windows.patch and repeat verification. Build and test with the pinned Windows resources before deployment.
+
+Single click navigates immediately. Double click also opens a separate window. Use the room menu to keep the main room unchanged. The room persona settings, call microphone meter, math renderer and call cleanup are shared. The Windows call adapter follows the newer Element Call track API.
+
+For isolated Electron regression tests create runs/ and set PRO_TEST_EXE to the absolute executable path. Run node room-test.cjs with Node 24. Electron can register test profile paths in the protocol handlers. Restore production handlers after the test.

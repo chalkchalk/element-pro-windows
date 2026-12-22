@@ -46,9 +46,15 @@ md.inline.ruler.before('text','protectedMath',(s,silent)=>{
  return true
 })
 md.renderer.rules.formula=(ts,i)=>'<span data-pro-index="'+ts[i].content+'"></span>'
+// Bound retained output and drop it when the account session changes.
+const mathCache=new Map()
+let mathSize=0, mathSession
 window.proMath=(html,raw)=>{
  try{
  if(!raw||raw.length>70000||!/\$|\\[([]/.test(raw)||html?.includes('data-mx-maths'))return html
+ const session=window.mxMatrixClientPeg?.get()?.getUserId?.()
+ if(session!==mathSession){mathCache.clear();mathSize=0;mathSession=session}
+ if(mathCache.has(raw))return mathCache.get(raw)
  const env={list:[],tag:"!EP"+crypto.randomUUID()+"!"},str=md.render(protect(raw,env),env)
  if(!env.list.length||env.list.length>100)return html
  if(str.includes(env.tag))return html
@@ -63,7 +69,100 @@ window.proMath=(html,raw)=>{
  count++
  }catch{span.textContent=t.markup+t.content+pairs[t.markup]}
  }
- return count?box.innerHTML:html
+ if(!count)return html
+ const output=box.innerHTML
+ const size=raw.length+output.length
+ if(size<=128000){
+  while(mathCache.size>=64 || mathSize+size>1000000){
+   const first=mathCache.keys().next().value
+   mathSize-=first.length+mathCache.get(first).length
+   mathCache.delete(first)
+  }
+  mathCache.set(raw,output)
+  mathSize+=size
+ }
+ return output
  }catch{return html}
 }
 document.title='Element Pro'
+
+// A widget can close before its delayed leave reaches the homeserver.
+function watchCallExit() {
+  const type = 'org.matrix.msc3401.call.member'
+  const callFrames = () => Array.from(document.querySelectorAll('iframe')).filter(frame =>
+    frame.src.startsWith('vector://vector/webapp/widgets/element-call/'))
+  const pending = new Set()
+  window.addEventListener('message', event => {
+    const message = event.data
+    if (message?.api !== 'fromWidget') return
+    const frame = callFrames().find(item => item.contentWindow === event.source)
+    if (!frame) return
+    if (!watched.has(frame)) watch(frame)
+    if (['im.vector.hangup', 'io.element.close'].includes(message.action)) scheduleCleanup(frame)
+  })
+
+  // Observe direct children along the widget path only while a call exists.
+  const watched = new WeakMap()
+  function watch(frame) {
+    if (frame?.tagName !== 'IFRAME' || !frame.src.startsWith('vector://vector/webapp/widgets/element-call/')) return
+    watched.get(frame)?.disconnect()
+    const observer = new MutationObserver(() => {
+      observer.disconnect()
+      if (frame.isConnected) track()
+      else { watched.delete(frame); scheduleCleanup(frame) }
+    })
+    function track() {
+      for (let parent=frame.parentNode;parent;parent=parent.parentNode)
+        observer.observe(parent,{childList:true})
+    }
+    watched.set(frame,observer)
+    track()
+  }
+  document.addEventListener('load', event=>watch(event.target), true)
+  callFrames().forEach(watch)
+
+  function scheduleCleanup(frame) {
+    const url = new URL(frame.src)
+    const hash = new URLSearchParams(url.hash.slice(1).replace(/^.*?\?/, ''))
+    const roomId = url.searchParams.get('roomId') || hash.get('roomId')
+    if (roomId) cleanupRoom(roomId)
+  }
+
+  function cleanupRoom(roomId, before = Infinity) {
+    const client = window.mxMatrixClientPeg?.get()
+    const room = roomId && client?.getRoom(roomId)
+    if (!room) return
+    for (const member of room.currentState.getStateEvents(type)) {
+      const data = member.getContent()
+      const id = member.getId()
+      if (!id || (before !== Infinity && !(member.getTs() < before)) || pending.has(id) || member.getSender() !== client.getUserId() ||
+          !data.device_id || data.device_id !== client.getDeviceId() || data.application !== 'm.call') continue
+      pending.add(id)
+      setTimeout(async () => {
+        pending.delete(id)
+        if (callFrames().length || window.mxMatrixClientPeg?.get() !== client) return
+        const key = member.getStateKey()
+        if (room.currentState.getStateEvents(type, key)?.getId() !== id) return
+        try {
+          await client.sendStateEvent(roomId, type, {}, key)
+        } catch {
+          console.warn('Element Pro could not clear the expired call membership')
+        }
+      }, 3500)
+    }
+  }
+
+  // Recover only this desktop device's pre-launch memberships after a full restart.
+  if (location.protocol === 'vector:') {
+    const launched = performance.timeOrigin
+    let attempts = 0
+    const check = setInterval(() => {
+      const client = window.mxMatrixClientPeg?.get()
+      if (++attempts >= 60) clearInterval(check)
+      if (client?.getSyncState() !== 'SYNCING' || callFrames().length) return
+      clearInterval(check)
+      for (const room of client.getRooms()) cleanupRoom(room.roomId, launched)
+    }, 1000)
+  }
+}
+watchCallExit()

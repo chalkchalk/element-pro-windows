@@ -9,3 +9,11 @@
 !/desktop.cjs
 !/verify.cjs
 !/pro.js
+!/microphone.js
+!/persona.js
+!/room-main.mjs
+!/room-preload.cjs
+!/room-test.cjs
+!/room-windows.js
+!/windows.patch
+!/sync.cjs
